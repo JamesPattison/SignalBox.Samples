@@ -59,4 +59,6 @@ eslint-plugin-react (MIT), eslint-plugin-react-hooks (MIT), globals (MIT),
 vitest (MIT), happy-dom (MIT), @testing-library/react, @testing-library/
 user-event and @testing-library/jest-dom (MIT), @types/react and
 @types/react-dom (MIT); for the Angular app @angular/build, @angular/cli and
-@angular/compiler-cli (MIT), angular-eslint (MIT) and jsdom (MIT).
+@angular/compiler-cli (MIT), angular-eslint (MIT) and jsdom (MIT); for the
+e2e test @playwright/test, playwright and playwright-core (Apache-2.0, driving
+the installed Chrome; no browser is downloaded) and @types/node (MIT).

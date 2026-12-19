@@ -4,6 +4,14 @@
   "private": true,
   "license": "UNLICENSED",
   "scripts": {
-    "check": "node -e \"\""
-  }
+    "test": "playwright test",
+    "typecheck": "tsc --noEmit",
+    "check": "npm run typecheck"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.1",
+    "@types/node": "22.19.3",
+    "typescript": "5.9.3"
+  },
+  "type": "module"
 }

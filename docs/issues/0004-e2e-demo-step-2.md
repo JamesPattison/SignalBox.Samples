@@ -2,7 +2,7 @@
 
 Type: Story
 Points: 3
-Status: To Do
+Status: Done
 
 ## What changes and why
 
@@ -20,4 +20,13 @@ None in this repository (the API audits the two `FlagConfigUpdated` changes).
 
 ## Self-review
 
-(Copied from `.github/pull_request_template.md` when the Story finishes.)
+- [x] Typecheck and lint pass with zero warnings (`npm run typecheck`, `npm run lint`)
+- [x] All tests pass (`npm test`): e2e: 1 passed in Chrome against the live API (5.8 s; flag back on afterwards, version 14); with the API stopped it fails in globalSetup with the start-the-API message; npm run check exits 0
+- [x] New behaviour has tests: every acceptance criterion above has at least one
+- [x] No secrets or real data; evaluation contexts and keys are never logged
+- [x] `npm audit --omit=dev` reports no vulnerabilities
+- [x] New packages are permissive (MIT, BSD, Apache-2.0) and recorded in `THIRD_PARTY_NOTICES`
+- [x] AGENTS.md conventions followed
+- [x] `CHANGELOG.md` updated
+
+Navigation is proved by counting main-frame framenavigated events (0 for both apps), which a reload would increment, rather than performance navigation entries, which reset on reload.
