@@ -6,6 +6,12 @@ All notable changes to the Signalbox sample apps are recorded here. The format f
 
 ## [Unreleased]
 
+## [0.2.1] - 2026-12-19
+
+### Changed
+
+- Both apps use provider v0.2.1, which keeps the change stream closed after a `401` or `403` instead of reopening it whenever the tab is shown. (#0007)
+
 ## [0.2.0] - 2026-12-19
 
 ### Changed
