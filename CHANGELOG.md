@@ -6,8 +6,11 @@ All notable changes to the Signalbox sample apps are recorded here. The format f
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-12-19
+
 ### Added
 
+- README: where Signalbox appears in each app, pointing an app at another API, linking the provider per app; `docs/threat-model.md`.
 - An end-to-end test of demo step 2 in the installed Chrome: Bob in both apps, new-checkout switched off in the admin UI, both apps show the classic checkout within 10 s without reloading, then the flag is switched back on (`npm run e2e`, needs the API). (#0004)
 - Angular sample app on :4200: the same user picker, flag cards, raw values and provider status line as the React app, through OpenFeature's Angular SDK. Each app and the e2e test are now separate npm projects with their own lockfiles (`npm run setup` installs all three). (#0003)
 - React sample app on :5174: a user picker (Alice, Bob, Chen, Hana), the three Demo flags as a banner, a checkout card and a beta card, the raw values, and a status line for the provider; polls every 5 s. (#0002)
