@@ -16,10 +16,9 @@
   "dependencies": {
     "@openfeature/react-sdk": "1.4.1",
     "@openfeature/web-sdk": "1.10.0",
-    "@pattisoft/signalbox-web-provider": "file:../vendor/pattisoft-signalbox-web-provider-0.3.0.tgz",
+    "@pattisoft/signalbox-web-provider": "file:../vendor/pattisoft-signalbox-web-provider-0.3.1.tgz",
     "react": "19.3.1",
-    "react-dom": "19.3.1",
-    "signalbox-samples": "file:.."
+    "react-dom": "19.3.1"
   },
   "devDependencies": {
     "@eslint/js": "9.39.5",

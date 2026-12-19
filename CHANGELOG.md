@@ -6,6 +6,12 @@ All notable changes to the Signalbox sample apps are recorded here. The format f
 
 ## [Unreleased]
 
+## [0.5.1] - 2026-12-19
+
+### Fixed
+
+- Uses web provider 0.3.1 and server SDK 0.2.1, which cap usage counts at the API's limit. Removed a stray `signalbox-samples` dependency that linked each app's `node_modules` back to the repository root. (#0012)
+
 ## [0.5.0] - 2026-12-19
 
 ### Added
