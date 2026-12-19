@@ -1,0 +1,9 @@
+{
+  "name": "signalbox-sample-e2e",
+  "version": "0.1.0",
+  "private": true,
+  "license": "UNLICENSED",
+  "scripts": {
+    "check": "node -e \"\""
+  }
+}

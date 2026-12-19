@@ -1,0 +1,24 @@
+{
+  "name": "signalbox-samples",
+  "version": "0.1.0",
+  "private": true,
+  "license": "UNLICENSED",
+  "description": "React and Angular demo apps for Signalbox, reading flags through OpenFeature and @pattisoft/signalbox-web-provider.",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "workspaces": [
+    "react-app",
+    "angular-app",
+    "e2e"
+  ],
+  "scripts": {
+    "dev": "concurrently -n react,angular -c cyan,magenta \"npm run dev -w react-app\" \"npm start -w angular-app\"",
+    "check": "npm run check -w react-app && npm run check -w angular-app && npm audit --omit=dev --audit-level=moderate",
+    "e2e": "npm test -w e2e",
+    "update:provider": "node scripts/update-provider.mjs"
+  },
+  "devDependencies": {
+    "concurrently": "10.1.0"
+  }
+}

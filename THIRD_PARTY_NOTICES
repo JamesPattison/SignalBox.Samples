@@ -1,0 +1,10 @@
+Signalbox sample apps — third-party notices
+===========================================
+
+The Signalbox sample apps are proprietary software (see LICENSE). Packages used
+only to build, run and test are marked [dev]; they are not shipped.
+
+--------------------------------------------------------------------------------
+[dev] concurrently (MIT)
+  Copyright: Copyright (c) 2015 Kimmo Brunfeldt
+  Project:   https://github.com/open-cli-tools/concurrently
