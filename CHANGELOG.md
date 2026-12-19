@@ -6,6 +6,12 @@ All notable changes to the Signalbox sample apps are recorded here. The format f
 
 ## [Unreleased]
 
+## [0.3.1] - 2026-12-19
+
+### Fixed
+
+- `dotnet-api` uses `Pattisoft.Signalbox.Server` 0.1.1, which keeps refreshing flags when a provider is shut down and initialized again. (#0009)
+
 ## [0.3.0] - 2026-12-19
 
 ### Added
