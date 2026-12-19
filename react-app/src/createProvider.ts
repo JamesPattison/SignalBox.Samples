@@ -12,8 +12,8 @@ export interface ProviderSettings {
 
 /**
  * The demo's provider: the Development environment's client key (public by design; the API accepts it only from
- * this app's origin), streaming so admin changes show as soon as they're saved, and polling every 30 seconds as the
- * fallback.
+ * this app's origin), streaming so admin changes show as soon as they're saved, polling every 30 seconds as the
+ * fallback, and usage reports every 10 seconds so the admin shows reads within a minute.
  */
 export function createProvider(settings: ProviderSettings): SignalboxWebProvider {
   const options: SignalboxProviderOptions = {
@@ -21,6 +21,7 @@ export function createProvider(settings: ProviderSettings): SignalboxWebProvider
     clientKey: 'dev-client-key',
     streaming: true,
     pollIntervalMs: 30_000,
+    usageIntervalMs: 10_000,
     cacheNamespace: 'signalbox-react',
     ...(settings.fetch === undefined ? {} : { fetch: settings.fetch }),
     ...(settings.storage === undefined ? {} : { storage: settings.storage }),

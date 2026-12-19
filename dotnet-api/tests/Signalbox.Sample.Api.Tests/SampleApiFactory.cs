@@ -17,6 +17,7 @@ internal sealed class SampleApiFactory : WebApplicationFactory<Program>
         builder.UseSetting("Signalbox:ServerKey", "sbs_sample-test-key-not-real");
         builder.UseSetting("Signalbox:PollInterval", "00:00:01");
         builder.UseSetting("Signalbox:Streaming", "false");
+        builder.UseSetting("Signalbox:UsageInterval", "00:00:01");
         builder.ConfigureServices(services =>
             services.AddHttpClient(SignalboxProviderHost.HttpClientName).ConfigurePrimaryHttpMessageHandler(() => Signalbox));
     }

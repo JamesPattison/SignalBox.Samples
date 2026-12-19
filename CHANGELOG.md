@@ -6,6 +6,12 @@ All notable changes to the Signalbox sample apps are recorded here. The format f
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-12-19
+
+### Added
+
+- Flag usage: the apps use web provider 0.3.0 and the .NET sample server SDK 0.2.0, and all three report flag reads every 10 seconds, so the admin's Last used column fills in within a minute. The .NET sample reads `Signalbox:SendUsage` and `Signalbox:UsageInterval`. (#0011)
+
 ## [0.4.0] - 2026-12-19
 
 ### Added

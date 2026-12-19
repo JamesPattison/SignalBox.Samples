@@ -77,6 +77,10 @@ A server key is a secret: it reads every rule and segment member. Outside Develo
 
 `vendor/` holds the SDK and its engine as `.nupkg` files (no NuGet feed while Signalbox is local-only). To pick up a new SDK version, check it out in `../DotnetSdk` and run `npm run update:server-sdk`; if the version changed, update `dotnet-api/Directory.Packages.props`.
 
+## Usage reports
+
+All three samples report how often they read each flag, every 10 seconds (`usageIntervalMs: 10_000` in both apps' `createProvider`, `Signalbox:UsageInterval` `00:00:10` in the .NET sample), so after a minute of clicking the admin's flag list shows when each flag was last read. Real apps keep the 60-second default. Reports carry counts per flag and variation only, never the user or context. No sample reads `legacy-search`, so the admin shows it as **Unused 7+ days**.
+
 ## Where Signalbox appears
 
 In the web apps, only in `createProvider` (`react-app/src/createProvider.ts`, `angular-app/src/app/create-provider.ts`): the API URL, the Development client key `dev-client-key` `streaming: true` and a 30-second fallback poll. Everything else uses OpenFeature's SDK for the framework, so moving an app from LaunchDarkly or to another provider changes that one file. In the .NET sample, only in `SignalboxProviderHost.cs` and the `Signalbox` configuration section.

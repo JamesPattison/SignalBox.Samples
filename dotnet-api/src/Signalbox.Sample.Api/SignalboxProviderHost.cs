@@ -5,7 +5,7 @@ namespace Signalbox.Sample.Api;
 /// <summary>
 /// The one place the sample names Signalbox: at start-up it sets the Signalbox server provider as OpenFeature's
 /// provider, configured from the <c>Signalbox</c> section (<c>BaseUrl</c>, <c>ServerKey</c>, and optionally
-/// <c>PollInterval</c> and <c>Streaming</c>). If the API is down, start-up still succeeds and flags serve their defaults.
+/// <c>PollInterval</c>, <c>Streaming</c>, <c>SendUsage</c> and <c>UsageInterval</c>). If the API is down, start-up still succeeds and flags serve their defaults.
 /// </summary>
 internal sealed class SignalboxProviderHost(IConfiguration configuration, IHttpClientFactory httpClients) : IHostedService, IAsyncDisposable
 {
@@ -30,6 +30,8 @@ internal sealed class SignalboxProviderHost(IConfiguration configuration, IHttpC
             ServerKey = serverKey,
             PollInterval = section.GetValue("PollInterval", defaults.PollInterval),
             Streaming = section.GetValue("Streaming", defaults.Streaming),
+            SendUsage = section.GetValue("SendUsage", defaults.SendUsage),
+            UsageInterval = section.GetValue("UsageInterval", defaults.UsageInterval),
             HttpClient = httpClients.CreateClient(HttpClientName),
         });
         await OpenFeature.Api.Instance.SetProviderAsync(_provider, cancellationToken);

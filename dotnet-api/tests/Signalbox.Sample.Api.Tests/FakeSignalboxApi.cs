@@ -5,7 +5,7 @@ using System.Text.Json.Nodes;
 namespace Signalbox.Sample.Api.Tests;
 
 /// <summary>
-/// Stands in for the Signalbox API's <c>/sdk/v1/snapshot</c>: serves the Demo snapshot captured from the real API
+/// Stands in for the Signalbox API's <c>/sdk/v1/snapshot</c> and <c>/sdk/v1/usage</c>: serves the Demo snapshot captured from the real API
 /// until a test changes it, or fails every request while <see cref="Down"/> is set.
 /// </summary>
 internal sealed class FakeSignalboxApi : HttpMessageHandler
@@ -17,6 +17,10 @@ internal sealed class FakeSignalboxApi : HttpMessageHandler
 
     private volatile byte[] _body = DemoSnapshot;
     private long _version = DemoVersion;
+    private readonly System.Collections.Concurrent.ConcurrentQueue<string> _usageReports = new();
+
+    /// <summary>The body of every usage report (<c>POST /sdk/v1/usage</c>) received, in order.</summary>
+    public IReadOnlyList<string> UsageReports => [.. _usageReports];
 
     /// <summary>Whether the API is unreachable.</summary>
     public bool Down { get; set; }
@@ -55,6 +59,12 @@ internal sealed class FakeSignalboxApi : HttpMessageHandler
         if (Down)
         {
             throw new HttpRequestException("Connection refused (fake).");
+        }
+
+        if (request.RequestUri!.AbsolutePath == "/sdk/v1/usage")
+        {
+            _usageReports.Enqueue(request.Content!.ReadAsStringAsync(cancellationToken).GetAwaiter().GetResult());
+            return Task.FromResult(new HttpResponseMessage(HttpStatusCode.Accepted));
         }
 
         var version = Interlocked.Read(ref _version);

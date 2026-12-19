@@ -1,6 +1,6 @@
 {
   "name": "signalbox-samples",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "private": true,
   "license": "UNLICENSED",
   "description": "React and Angular demo apps and a .NET backend sample for Signalbox, reading flags through OpenFeature with @pattisoft/signalbox-web-provider and Pattisoft.Signalbox.Server. Each app is a standalone project.",
