@@ -6,6 +6,12 @@ All notable changes to the Signalbox sample apps are recorded here. The format f
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-19
+
+### Added
+
+- `dotnet-api`: `GET /targeting/{userKey}` shows the evaluation context the sample builds and each Demo flag's value, variant and reason (`RULE_MATCH`, `FALLTHROUGH`, …); `?country=` and `?plan=` replace the user's own values so a rule can be made to match. The README walks through a segment rule, the GB rule and the rollout. (#0010)
+
 ## [0.3.1] - 2026-12-19
 
 ### Fixed

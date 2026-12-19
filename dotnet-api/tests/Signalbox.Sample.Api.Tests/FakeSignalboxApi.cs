@@ -33,6 +33,23 @@ internal sealed class FakeSignalboxApi : HttpMessageHandler
         _body = System.Text.Encoding.UTF8.GetBytes(root.ToJsonString());
     }
 
+    /// <summary>From now on, serves the Demo snapshot with demo step 4's rule on banner-text: country is one of GB serves the UK banner.</summary>
+    public void AddUkBannerRule() => Publish(root =>
+    {
+        var banner = root["flags"]!["banner-text"]!.AsObject();
+        banner["rules"] = JsonNode.Parse("""[{"id":"uk","clauses":[{"attribute":"country","op":"in","values":["GB"],"negate":false}],"serve":{"variation":1,"rollout":null}}]""");
+        banner["version"] = banner["version"]!.GetValue<long>() + 1;
+    });
+
+    private void Publish(Action<JsonObject> change)
+    {
+        var root = JsonNode.Parse(DemoSnapshot)!.AsObject();
+        change(root);
+        root["version"] = DemoVersion + 1;
+        Interlocked.Exchange(ref _version, DemoVersion + 1);
+        _body = System.Text.Encoding.UTF8.GetBytes(root.ToJsonString());
+    }
+
     protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
     {
         if (Down)

@@ -8,6 +8,7 @@ builder.Services.AddSingleton<IFeatureClient>(_ => OpenFeature.Api.Instance.GetC
 
 var app = builder.Build();
 app.MapGet("/checkout/{userKey}", CheckoutEndpoint.GetAsync);
+app.MapGet("/targeting/{userKey}", TargetingEndpoint.GetAsync);
 app.MapGet("/health", (IFeatureClient flags) => new HealthResponse(flags.ProviderStatus.ToString()));
 await app.RunAsync();
 

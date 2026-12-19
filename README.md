@@ -51,7 +51,25 @@ cd ../Samples/react-app && npm link @pattisoft/signalbox-web-provider   # or ang
 curl http://localhost:5090/checkout/user-bob     # {"user":"user-bob","checkout":"new","banner":"Welcome to Signalbox"}
 curl http://localhost:5090/checkout/user-alice   # ... "checkout":"classic" ...
 curl http://localhost:5090/health                # {"provider":"Ready"}
+curl http://localhost:5090/targeting/user-chen   # the context, and each flag's value, variant and reason
 ```
+
+### Targeting on a backend
+
+`GET /targeting/{userKey}` shows targeting at work. It returns the evaluation context the sample built for the user and, for each Demo flag, the value, the variant (the variation's position, `"0"` or `"1"`) and the reason. `?country=` and `?plan=` replace the user's own values, so you can make a rule match without changing users. The context never leaves the sample: the SDK evaluates it in-process against the rules it downloaded.
+
+```bash
+curl http://localhost:5090/targeting/user-chen
+# {"user":"user-chen","context":{"targetingKey":"user-chen","country":"DE","name":"Chen","plan":"beta"},
+#  "flags":[{"flag":"new-checkout","value":"false","variant":"1","reason":"FALLTHROUGH"},
+#           {"flag":"banner-text","value":"Welcome to Signalbox","variant":"0","reason":"FALLTHROUGH"},
+#           {"flag":"beta-dashboard","value":"true","variant":"0","reason":"RULE_MATCH"}]}
+```
+
+- **A segment rule.** `beta-dashboard` has a rule "is in segment Beta testers", and the segment includes Chen, so Chen gets `true` with `RULE_MATCH`; everyone else falls through to `false`.
+- **An attribute rule.** In the admin, add a rule to `banner-text` in Development: `country` is one of `GB`, serve "Welcome, UK visitors" (demo step 4). Within a second `/targeting/user-alice` (GB) shows the UK banner with `RULE_MATCH`, `/targeting/user-bob` (US) still falls through, and `/targeting/user-bob?country=GB` matches. Remove the rule afterwards.
+- **A rollout.** `new-checkout` serves 25% `true` and 75% `false` by the user's key, and reports `FALLTHROUGH` because the rollout is the flag's fallthrough. Bob lands in the 25%.
+- Try your own: add a rule on `plan` (for example `plan` is one of `pro`) and compare `/targeting/user-bob` with `/targeting/user-bob?plan=pro`.
 
 The users are the same four invented users as the web apps (`DemoUsers.cs`); an unknown user is a 404. If Signalbox is down when it starts, it still starts: checkouts are `classic` with the banner "Welcome" (the defaults in code) and `/health` says `Error` until Signalbox is back.
 

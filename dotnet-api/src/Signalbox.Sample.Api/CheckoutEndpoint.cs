@@ -1,5 +1,4 @@
 using OpenFeature;
-using OpenFeature.Model;
 
 namespace Signalbox.Sample.Api;
 
@@ -13,12 +12,7 @@ internal static class CheckoutEndpoint
             return Results.NotFound();
         }
 
-        var context = EvaluationContext.Builder()
-            .SetTargetingKey(user.Key)
-            .Set("name", user.Name)
-            .Set("country", user.Country)
-            .Set("plan", user.Plan)
-            .Build();
+        var context = DemoContext.For(user);
         var newCheckout = await flags.GetBooleanValueAsync("new-checkout", false, context);
         var banner = await flags.GetStringValueAsync("banner-text", "Welcome", context);
         return Results.Ok(new CheckoutResponse(user.Key, newCheckout ? "new" : "classic", banner));
