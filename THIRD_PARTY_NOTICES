@@ -1,10 +1,36 @@
 Signalbox sample apps — third-party notices
 ===========================================
 
-The Signalbox sample apps are proprietary software (see LICENSE). Packages used
-only to build, run and test are marked [dev]; they are not shipped.
+The Signalbox sample apps are proprietary software (see LICENSE). Their built
+apps bundle the packages listed first below. Packages used only to build, run
+and test are marked [dev]; they are not shipped.
+
+Development tools pull in further packages transitively. Every one is under
+MIT, ISC, Apache-2.0, BSD-2-Clause, BSD-3-Clause or BlueOak-1.0.0, except
+argparse (Python-2.0, a permissive licence), lightningcss (MPL-2.0) and
+caniuse-lite (CC-BY-4.0, browser support data); all three are build-time only
+and never shipped.
 
 --------------------------------------------------------------------------------
-[dev] concurrently (MIT)
-  Copyright: Copyright (c) 2015 Kimmo Brunfeldt
-  Project:   https://github.com/open-cli-tools/concurrently
+Shipped in the React app
+
+@pattisoft/signalbox-web-provider (proprietary, Pattisoft; see its LICENSE)
+
+react, react-dom, scheduler (MIT)
+  Copyright: Copyright (c) Meta Platforms, Inc. and affiliates.
+  Project:   https://github.com/facebook/react
+
+@openfeature/web-sdk, @openfeature/react-sdk, @openfeature/core (Apache-2.0)
+  Copyright: Copyright OpenFeature Maintainers
+  Project:   https://github.com/open-feature/js-sdk
+  Licence:   https://www.apache.org/licenses/LICENSE-2.0
+
+--------------------------------------------------------------------------------
+[dev] Build, lint and test tools
+
+concurrently (MIT), vite (MIT), @vitejs/plugin-react (MIT), typescript
+(Apache-2.0), eslint and @eslint/js (MIT), typescript-eslint (MIT),
+eslint-plugin-react (MIT), eslint-plugin-react-hooks (MIT), globals (MIT),
+vitest (MIT), happy-dom (MIT), @testing-library/react, @testing-library/
+user-event and @testing-library/jest-dom (MIT), @types/react and
+@types/react-dom (MIT).
