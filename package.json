@@ -3,19 +3,15 @@
   "version": "0.1.0",
   "private": true,
   "license": "UNLICENSED",
-  "description": "React and Angular demo apps for Signalbox, reading flags through OpenFeature and @pattisoft/signalbox-web-provider.",
+  "description": "React and Angular demo apps for Signalbox, reading flags through OpenFeature and @pattisoft/signalbox-web-provider. Each app is a standalone project with its own lockfile.",
   "engines": {
     "node": ">=22.12"
   },
-  "workspaces": [
-    "react-app",
-    "angular-app",
-    "e2e"
-  ],
   "scripts": {
-    "dev": "concurrently -n react,angular -c cyan,magenta \"npm run dev -w react-app\" \"npm start -w angular-app\"",
-    "check": "npm run check -w react-app && npm run check -w angular-app && npm audit --omit=dev --audit-level=moderate",
-    "e2e": "npm test -w e2e",
+    "setup": "npm ci && npm ci --prefix react-app && npm ci --prefix angular-app && npm ci --prefix e2e",
+    "dev": "concurrently -n react,angular -c cyan,magenta \"npm run dev --prefix react-app\" \"npm start --prefix angular-app\"",
+    "check": "npm run check --prefix react-app && npm run check --prefix angular-app && npm run check --prefix e2e",
+    "e2e": "npm test --prefix e2e",
     "update:provider": "node scripts/update-provider.mjs"
   },
   "devDependencies": {

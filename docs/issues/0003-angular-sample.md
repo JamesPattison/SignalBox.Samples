@@ -2,7 +2,7 @@
 
 Type: Story
 Points: 3
-Status: To Do
+Status: Done
 
 ## What changes and why
 
@@ -23,4 +23,13 @@ None.
 
 ## Self-review
 
-(Copied from `.github/pull_request_template.md` when the Story finishes.)
+- [x] Typecheck and lint pass with zero warnings (`npm run typecheck`, `npm run lint`)
+- [x] All tests pass (`npm test`): Angular: 8 specs pass (ng test, Vitest 4 + jsdom); React: 8 pass; npm run check exits 0; ng build OK; live check: app on :4200 reads Alice's values from the local API
+- [x] New behaviour has tests: every acceptance criterion above has at least one
+- [x] No secrets or real data; evaluation contexts and keys are never logged
+- [x] `npm audit --omit=dev` reports no vulnerabilities
+- [x] New packages are permissive (MIT, BSD, Apache-2.0) and recorded in `THIRD_PARTY_NOTICES`
+- [x] AGENTS.md conventions followed
+- [x] `CHANGELOG.md` updated
+
+Each app is now its own npm project (npm 10 crashes resolving one workspace with two Vitest majors). Dev-only audit advisories in @angular/build/cli remain until Angular 22 (needs Node 22.22.3); the shipped bundle audits clean.

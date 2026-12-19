@@ -1,0 +1,21 @@
+:root { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; color: #13293d; background: #f4f6f8; line-height: 1.5; }
+body { margin: 0; }
+.app { max-width: 44rem; margin: 0 auto; padding: 1.5rem; }
+.app-header { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 1rem; }
+.app-header h1 { margin: 0; font-size: 1.375rem; }
+.user-picker { display: grid; gap: 0.25rem; }
+.user-picker label { font-weight: 600; }
+.user-picker select { font: inherit; padding: 0.25rem 0.5rem; }
+.user-note { margin: 0; font-size: 0.875rem; color: #5b6b7b; }
+.provider-status { margin: 1rem 0; padding: 0.5rem 0.75rem; border-left: 4px solid #5b6b7b; background: #fff; }
+.provider-status-ready { border-color: #1e7d3a; }
+.provider-status-stale { border-color: #e08a00; background: #fff4e0; }
+.provider-status-error, .provider-status-fatal { border-color: #b3261e; background: #fce8e6; }
+.banner { margin: 0 0 1rem; padding: 1rem; border-radius: 6px; background: #13293d; color: #fff; font-size: 1.25rem; font-weight: 600; }
+.card { margin: 0 0 1rem; padding: 1rem; border-radius: 6px; background: #fff; border: 2px solid #c8d1da; }
+.card h2 { margin: 0 0 0.25rem; font-size: 1.125rem; }
+.card p { margin: 0; }
+.card-new { border-color: #1d6fb8; }
+.card-beta { border-color: #7a3fb8; }
+.flag-values { display: grid; grid-template-columns: max-content 1fr; gap: 0.25rem 1rem; font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 0.875rem; }
+.flag-values dd { margin: 0; }

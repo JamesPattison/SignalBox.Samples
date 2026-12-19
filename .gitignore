@@ -7,3 +7,4 @@ coverage/
 .superpowers/
 test-results/
 playwright-report/
+out-tsc/

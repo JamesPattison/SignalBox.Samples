@@ -15,14 +15,14 @@ Each shows a user picker and that user's flag values, and updates within about 5
 ## Run
 
 ```bash
-npm ci
+npm run setup      # npm ci in the root and in each app
 npm run dev        # both apps
 ```
 
 ## Test
 
 ```bash
-npm run check      # both apps' typecheck, lint and tests, then npm audit
+npm run check      # each app's typecheck, lint, tests and npm audit of what it ships
 npm run e2e        # demo step 2 in Chrome; needs the API running
 ```
 

@@ -6,10 +6,11 @@ apps bundle the packages listed first below. Packages used only to build, run
 and test are marked [dev]; they are not shipped.
 
 Development tools pull in further packages transitively. Every one is under
-MIT, ISC, Apache-2.0, BSD-2-Clause, BSD-3-Clause or BlueOak-1.0.0, except
-argparse (Python-2.0, a permissive licence), lightningcss (MPL-2.0) and
-caniuse-lite (CC-BY-4.0, browser support data); all three are build-time only
-and never shipped.
+MIT, MIT-0, ISC, Apache-2.0, BSD-2-Clause, BSD-3-Clause or BlueOak-1.0.0,
+except argparse (Python-2.0, a permissive licence), lightningcss (MPL-2.0),
+caniuse-lite (CC-BY-4.0, browser support data), mdn-data and spdx-license-ids
+(CC0-1.0, data) and spdx-exceptions (CC-BY-3.0, data); all of these are
+build-time only and never shipped.
 
 --------------------------------------------------------------------------------
 Shipped in the React app
@@ -26,6 +27,30 @@ react, react-dom, scheduler (MIT)
   Licence:   https://www.apache.org/licenses/LICENSE-2.0
 
 --------------------------------------------------------------------------------
+Shipped in the Angular app
+
+@pattisoft/signalbox-web-provider (proprietary, Pattisoft; see its LICENSE)
+
+@angular/core, @angular/common, @angular/compiler, @angular/platform-browser
+(MIT)
+  Copyright: Copyright (c) 2010-2026 Google LLC.
+  Project:   https://github.com/angular/angular
+
+rxjs (Apache-2.0)
+  Copyright: Copyright (c) 2015-2018 Google, Inc., Netflix, Inc., Microsoft Corp. and contributors
+  Project:   https://github.com/ReactiveX/rxjs
+  Licence:   https://www.apache.org/licenses/LICENSE-2.0
+
+tslib (0BSD)
+  Copyright: Copyright (c) Microsoft Corporation.
+  Project:   https://github.com/microsoft/tslib
+
+@openfeature/web-sdk, @openfeature/angular-sdk, @openfeature/core (Apache-2.0)
+  Copyright: Copyright OpenFeature Maintainers
+  Project:   https://github.com/open-feature/js-sdk
+  Licence:   https://www.apache.org/licenses/LICENSE-2.0
+
+--------------------------------------------------------------------------------
 [dev] Build, lint and test tools
 
 concurrently (MIT), vite (MIT), @vitejs/plugin-react (MIT), typescript
@@ -33,4 +58,5 @@ concurrently (MIT), vite (MIT), @vitejs/plugin-react (MIT), typescript
 eslint-plugin-react (MIT), eslint-plugin-react-hooks (MIT), globals (MIT),
 vitest (MIT), happy-dom (MIT), @testing-library/react, @testing-library/
 user-event and @testing-library/jest-dom (MIT), @types/react and
-@types/react-dom (MIT).
+@types/react-dom (MIT); for the Angular app @angular/build, @angular/cli and
+@angular/compiler-cli (MIT), angular-eslint (MIT) and jsdom (MIT).

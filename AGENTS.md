@@ -91,11 +91,11 @@ Examples, kept small enough to read in one sitting. Each app shows a user picker
 ## 2. Layout
 
 ```
-package.json       npm workspace: react-app, angular-app, e2e; `dev` starts both apps
+package.json       scripts over the three projects: `setup`, `dev` (both apps), `check`, `e2e`
 vendor/            the provider as a packed tarball (stands in for GitHub Packages until a remote exists)
 scripts/           update-provider.mjs: repack the provider from ../WebProvider
-react-app/         React 19 + Vite, :5174
-angular-app/       Angular 21 standalone, :4200
+react-app/         React 19 + Vite, :5174 (its own package.json and lockfile)
+angular-app/       Angular 21 standalone, zoneless, :4200 (its own package.json and lockfile)
 e2e/               Playwright (installed Chrome): demo step 2 against the running stack
 docs/              sdlc.md, threat-model.md, issues/
 ```
@@ -113,19 +113,21 @@ docs/              sdlc.md, threat-model.md, issues/
 
 ## 4. Testing
 
-- React: Vitest with happy-dom and Testing Library. Angular: `ng test` (Vitest runner) with happy-dom and TestBed.
-- Tests use OpenFeature's `InMemoryProvider` (and a tiny provider that emits Stale or Error), never the network.
+- React: Vitest with happy-dom and Testing Library. Angular: `ng test` (Vitest runner) with jsdom and TestBed.
+- Tests use OpenFeature's `TypedInMemoryProvider` (and a tiny provider that emits Stale or Error), never the network.
 - e2e: `npm run e2e` needs the API running; it starts the admin and both apps if they aren't already.
 - Test names read `subject_withCondition_shouldExpectation`, with `// Arrange`, `// Act`, `// Assert` comments.
 
 ## 5. Build, run, test
 
 ```bash
-npm ci
+npm run setup      # npm ci in the root and in each app (no npm workspaces: see below)
 npm run dev        # React :5174 and Angular :4200 (needs the API on :5080)
-npm run check      # both apps' typecheck, lint and tests, then npm audit
+npm run check      # each app's typecheck, lint, tests and npm audit of what it ships
 npm run e2e        # demo step 2 in Chrome, against the running API
 ```
+
+Each app is its own npm project. One npm workspace would hoist two Vitest majors (React uses Vitest 5, `@angular/build` 21 needs Vitest 4), and npm 10.9 crashes resolving that tree. If `npm install` in `angular-app` fails with "reading 'edgesOut'", run `npx npm@11 install` there; `npm ci` works on npm 10.
 
 ## 6. Anti-patterns — do NOT do these
 
