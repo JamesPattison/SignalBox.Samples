@@ -6,6 +6,12 @@ All notable changes to the Signalbox sample apps are recorded here. The format f
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-19
+
+### Added
+
+- `dotnet-api`: a minimal ASP.NET API on `http://localhost:5090` reading the same flags through OpenFeature and `Pattisoft.Signalbox.Server` 0.1.0 with `dev-server-key`. `GET /checkout/{userKey}` returns the user's checkout (`new` or `classic`) and banner; `GET /health` returns the provider status. Signalbox is named only in `SignalboxProviderHost`. `npm run check` also runs its tests; `npm run update:server-sdk` repacks the SDK into `vendor/`. (#0008)
+
 ## [0.2.1] - 2026-12-19
 
 ### Changed

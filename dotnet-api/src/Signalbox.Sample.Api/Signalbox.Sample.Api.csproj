@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <ItemGroup>
+    <PackageReference Include="OpenFeature" />
+    <PackageReference Include="Pattisoft.Signalbox.Server" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="Signalbox.Sample.Api.Tests" />
+  </ItemGroup>
+
+</Project>

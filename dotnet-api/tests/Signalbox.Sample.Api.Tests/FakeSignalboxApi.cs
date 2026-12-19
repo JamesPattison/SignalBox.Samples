@@ -1,0 +1,54 @@
+using System.Net;
+using System.Net.Http.Headers;
+using System.Text.Json.Nodes;
+
+namespace Signalbox.Sample.Api.Tests;
+
+/// <summary>
+/// Stands in for the Signalbox API's <c>/sdk/v1/snapshot</c>: serves the Demo snapshot captured from the real API
+/// until a test changes it, or fails every request while <see cref="Down"/> is set.
+/// </summary>
+internal sealed class FakeSignalboxApi : HttpMessageHandler
+{
+    /// <summary>The captured snapshot's version.</summary>
+    public const long DemoVersion = 57;
+
+    private static readonly byte[] DemoSnapshot = File.ReadAllBytes(Path.Combine(AppContext.BaseDirectory, "fixtures", "sdk-snapshot.json"));
+
+    private volatile byte[] _body = DemoSnapshot;
+    private long _version = DemoVersion;
+
+    /// <summary>Whether the API is unreachable.</summary>
+    public bool Down { get; set; }
+
+    /// <summary>From now on, serves the Demo snapshot with new-checkout switched off, as after an admin save.</summary>
+    public void TurnCheckoutOff()
+    {
+        var root = JsonNode.Parse(DemoSnapshot)!.AsObject();
+        var checkout = root["flags"]!["new-checkout"]!.AsObject();
+        checkout["on"] = false;
+        checkout["version"] = checkout["version"]!.GetValue<long>() + 1;
+        root["version"] = DemoVersion + 1;
+        Interlocked.Exchange(ref _version, DemoVersion + 1);
+        _body = System.Text.Encoding.UTF8.GetBytes(root.ToJsonString());
+    }
+
+    protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
+    {
+        if (Down)
+        {
+            throw new HttpRequestException("Connection refused (fake).");
+        }
+
+        var version = Interlocked.Read(ref _version);
+        if (request.Headers.IfNoneMatch.ToString() == $"W/\"{version}\"")
+        {
+            return Task.FromResult(new HttpResponseMessage(HttpStatusCode.NotModified));
+        }
+
+        var response = new HttpResponseMessage(HttpStatusCode.OK) { Content = new ByteArrayContent(_body) };
+        response.Content.Headers.ContentType = new MediaTypeHeaderValue("application/json");
+        response.Headers.ETag = new EntityTagHeaderValue($"\"{version}\"", isWeak: true);
+        return Task.FromResult(response);
+    }
+}

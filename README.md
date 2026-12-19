@@ -1,9 +1,10 @@
 # Signalbox sample apps
 
-Two small apps that read feature flags from **Signalbox**, Pattisoft's self-hosted feature flag service, through [OpenFeature](https://openfeature.dev) and `@pattisoft/signalbox-web-provider`:
+Small apps that read feature flags from **Signalbox**, Pattisoft's self-hosted feature flag service, through [OpenFeature](https://openfeature.dev):
 
-- `react-app/`: React + Vite on `http://localhost:5174`
-- `angular-app/`: Angular on `http://localhost:4200`
+- `react-app/`: React + Vite on `http://localhost:5174`, with `@pattisoft/signalbox-web-provider`
+- `angular-app/`: Angular on `http://localhost:4200`, with `@pattisoft/signalbox-web-provider`
+- `dotnet-api/`: an ASP.NET minimal API on `http://localhost:5090`, with the server SDK `Pattisoft.Signalbox.Server`
 
 Each shows a user picker with four invented users and that user's values for the Demo project's three flags, plus a status line saying whether flags are live, cached or unavailable. A change in the admin UI shows as soon as it's saved, with no reload; polling every 30 seconds is the fallback. The end-to-end demo instructions are in the `signalbox-api` repository (`../Api/README.md` › Run the demo).
 
@@ -12,12 +13,14 @@ Each shows a user picker with four invented users and that user's values for the
 - Node.js 22.12 or later (npm 10 is fine for `npm run setup`; see AGENTS.md if `npm install` in `angular-app` fails)
 - Chrome, for `npm run e2e` (Playwright drives the installed Chrome; no browser is downloaded)
 - The Signalbox API on `http://localhost:5080` with its Demo data (see `../Api/README.md`)
+- The .NET 10 SDK, for `dotnet-api` (and for `npm run check`, which runs its tests)
 
 ## Run
 
 ```bash
 npm run setup      # npm ci in the root and in each app
 npm run dev        # both apps
+npm run dotnet:dev # the .NET sample on :5090
 ```
 
 ## Test
@@ -40,9 +43,25 @@ cd ../Samples/react-app && npm link @pattisoft/signalbox-web-provider   # or ang
 
 `npm run setup` (or `npm ci` in the app) puts the vendored copy back.
 
+## The .NET sample
+
+`dotnet-api` shows a backend reading the same flags as the browsers. It downloads the Development environment's flags and rules once with the server key `dev-server-key` (`appsettings.Development.json`) and evaluates them in-process, so a request never waits on Signalbox. With streaming on, a save in the admin reaches it in well under a second.
+
+```bash
+curl http://localhost:5090/checkout/user-bob     # {"user":"user-bob","checkout":"new","banner":"Welcome to Signalbox"}
+curl http://localhost:5090/checkout/user-alice   # ... "checkout":"classic" ...
+curl http://localhost:5090/health                # {"provider":"Ready"}
+```
+
+The users are the same four invented users as the web apps (`DemoUsers.cs`); an unknown user is a 404. If Signalbox is down when it starts, it still starts: checkouts are `classic` with the banner "Welcome" (the defaults in code) and `/health` says `Error` until Signalbox is back.
+
+A server key is a secret: it reads every rule and segment member. Outside Development, set `Signalbox:ServerKey` with `dotnet user-secrets` or the `SIGNALBOX__SERVERKEY` environment variable; the sample won't start without one. Never put a server key in a browser app.
+
+`vendor/` holds the SDK and its engine as `.nupkg` files (no NuGet feed while Signalbox is local-only). To pick up a new SDK version, check it out in `../DotnetSdk` and run `npm run update:server-sdk`; if the version changed, update `dotnet-api/Directory.Packages.props`.
+
 ## Where Signalbox appears
 
-Only in `createProvider` (`react-app/src/createProvider.ts`, `angular-app/src/app/create-provider.ts`): the API URL, the Development client key `dev-client-key` `streaming: true` and a 30-second fallback poll. Everything else uses OpenFeature's SDK for the framework, so moving an app from LaunchDarkly or to another provider changes that one file.
+In the web apps, only in `createProvider` (`react-app/src/createProvider.ts`, `angular-app/src/app/create-provider.ts`): the API URL, the Development client key `dev-client-key` `streaming: true` and a 30-second fallback poll. Everything else uses OpenFeature's SDK for the framework, so moving an app from LaunchDarkly or to another provider changes that one file. In the .NET sample, only in `SignalboxProviderHost.cs` and the `Signalbox` configuration section.
 
 To point an app at another API, set `VITE_SIGNALBOX_API_URL` in `react-app/.env` (see `.env.example`) or `apiUrl` in `angular-app/src/environments/environment.ts`. The API must list the app's origin for the client key.
 

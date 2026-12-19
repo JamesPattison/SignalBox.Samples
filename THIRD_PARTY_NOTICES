@@ -2,7 +2,7 @@ Signalbox sample apps — third-party notices
 ===========================================
 
 The Signalbox sample apps are proprietary software (see LICENSE). Their built
-apps bundle the packages listed first below. Packages used only to build, run
+apps bundle the packages listed under "Shipped" below. Packages used only to build, run
 and test are marked [dev]; they are not shipped.
 
 Development tools pull in further packages transitively. Every one is under
@@ -62,3 +62,34 @@ user-event and @testing-library/jest-dom (MIT), @types/react and
 @angular/compiler-cli (MIT), angular-eslint (MIT) and jsdom (MIT); for the
 e2e test @playwright/test, playwright and playwright-core (Apache-2.0, driving
 the installed Chrome; no browser is downloaded) and @types/node (MIT).
+
+--------------------------------------------------------------------------------
+Shipped in the .NET sample (dotnet-api)
+
+Pattisoft.Signalbox.Server, Pattisoft.Signalbox.Evaluation (proprietary, Pattisoft; see their LICENSE)
+
+OpenFeature (Apache-2.0)
+  Copyright: OpenFeature Authors
+  Project:   https://github.com/open-feature/dotnet-sdk
+
+Microsoft.Extensions.Logging.Abstractions (MIT; dependency of OpenFeature)
+  Copyright: Copyright (c) .NET Foundation and Contributors
+  Project:   https://github.com/dotnet/runtime
+
+Used only to test the .NET sample [dev]
+
+AwesomeAssertions (Apache-2.0)
+  Copyright: Copyright (c) Dennis Doomen, Jonas Nyrup and the AwesomeAssertions contributors
+  Project:   https://github.com/AwesomeAssertions/AwesomeAssertions
+
+Microsoft.AspNetCore.Mvc.Testing (MIT)
+  Copyright: Copyright (c) .NET Foundation and Contributors
+  Project:   https://github.com/dotnet/aspnetcore
+
+Microsoft.NET.Test.Sdk (MIT)
+  Copyright: Copyright (c) Microsoft Corporation
+  Project:   https://github.com/microsoft/vstest
+
+NUnit, NUnit.Analyzers, NUnit3TestAdapter (MIT)
+  Copyright: Copyright (c) Charlie Poole, Rob Prouse, Terje Sandstrom and the NUnit Project
+  Project:   https://github.com/nunit

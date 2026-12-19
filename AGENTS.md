@@ -86,17 +86,18 @@ Use the product's vocabulary consistently in code, UI text, issues and docs:
 
 ## 1. What these apps are
 
-Examples, kept small enough to read in one sitting. Each app shows a user picker with four invented demo users and that user's values for the three Demo flags, and a status line for the provider. They are what a team migrating from LaunchDarkly copies: app code depends on OpenFeature's SDK for its framework, and Signalbox is named in exactly one file per app (`createProvider`).
+Examples, kept small enough to read in one sitting. `dotnet-api` is a minimal ASP.NET API that returns a demo user's checkout and banner from the same flags, through OpenFeature and the server SDK; Signalbox is named only in `SignalboxProviderHost.cs`. Each web app shows a user picker with four invented demo users and that user's values for the three Demo flags, and a status line for the provider. They are what a team migrating from LaunchDarkly copies: app code depends on OpenFeature's SDK for its framework, and Signalbox is named in exactly one file per app (`createProvider`).
 
 ## 2. Layout
 
 ```
 package.json       scripts over the three projects: `setup`, `dev` (both apps), `check`, `e2e`
-vendor/            the provider as a packed tarball (stands in for GitHub Packages until a remote exists)
-scripts/           update-provider.mjs: repack the provider from ../WebProvider
+vendor/            the web provider as a packed tarball and the server SDK and engine as .nupkg files (no package feed yet)
+scripts/           update-provider.mjs (../WebProvider) and update-server-sdk.mjs (../DotnetSdk and ../Api)
 react-app/         React 19 + Vite, :5174 (its own package.json and lockfile)
 angular-app/       Angular 21 standalone, zoneless, :4200 (its own package.json and lockfile)
 e2e/               Playwright (installed Chrome): demo step 2 against the running stack
+dotnet-api/        ASP.NET minimal API on :5090 with the server SDK; NUnit tests with WebApplicationFactory and a fake Signalbox handler
 docs/              sdlc.md, threat-model.md, issues/
 ```
 
@@ -123,7 +124,8 @@ docs/              sdlc.md, threat-model.md, issues/
 ```bash
 npm run setup      # npm ci in the root and in each app (no npm workspaces: see below)
 npm run dev        # React :5174 and Angular :4200 (needs the API on :5080)
-npm run check      # each app's typecheck, lint, tests and npm audit of what it ships
+npm run check      # each app's typecheck, lint, tests and npm audit of what it ships, then dotnet test and the vulnerable-package check
+npm run dotnet:dev # the .NET sample on :5090
 npm run e2e        # demo step 2 in Chrome, against the running API
 ```
 
@@ -135,6 +137,7 @@ Each app is its own npm project. One npm workspace would hoist two Vitest majors
 - Caching flag values in app state or storage.
 - Real people or real data in the demo users.
 - Logging contexts or keys. Deploying anything.
+- A server key anywhere but `appsettings.Development.json` (the fake Demo key), user secrets or the environment.
 
 ## 7. When in doubt
 

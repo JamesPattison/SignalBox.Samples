@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="src/Signalbox.Sample.Api/Signalbox.Sample.Api.csproj" />
+  <Folder Name="/tests/">
+    <Project Path="tests/Signalbox.Sample.Api.Tests/Signalbox.Sample.Api.Tests.csproj" />
+  </Folder>
+</Solution>

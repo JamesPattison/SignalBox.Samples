@@ -1,18 +1,21 @@
 {
   "name": "signalbox-samples",
-  "version": "0.2.1",
+  "version": "0.3.0",
   "private": true,
   "license": "UNLICENSED",
-  "description": "React and Angular demo apps for Signalbox, reading flags through OpenFeature and @pattisoft/signalbox-web-provider. Each app is a standalone project with its own lockfile.",
+  "description": "React and Angular demo apps and a .NET backend sample for Signalbox, reading flags through OpenFeature with @pattisoft/signalbox-web-provider and Pattisoft.Signalbox.Server. Each app is a standalone project.",
   "engines": {
     "node": ">=22.12"
   },
   "scripts": {
     "setup": "npm ci && npm ci --prefix react-app && npm ci --prefix angular-app && npm ci --prefix e2e",
     "dev": "concurrently -n react,angular -c cyan,magenta \"npm run dev --prefix react-app\" \"npm start --prefix angular-app\"",
-    "check": "npm run check --prefix react-app && npm run check --prefix angular-app && npm run check --prefix e2e",
+    "check": "npm run check --prefix react-app && npm run check --prefix angular-app && npm run check --prefix e2e && npm run dotnet:test",
     "e2e": "npm test --prefix e2e",
-    "update:provider": "node scripts/update-provider.mjs"
+    "update:provider": "node scripts/update-provider.mjs",
+    "dotnet:test": "cd dotnet-api && dotnet test DotnetApi.slnx && dotnet list DotnetApi.slnx package --vulnerable --include-transitive",
+    "dotnet:dev": "cd dotnet-api && dotnet run --project src/Signalbox.Sample.Api",
+    "update:server-sdk": "node scripts/update-server-sdk.mjs"
   },
   "devDependencies": {
     "concurrently": "10.1.0"
