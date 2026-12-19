@@ -44,3 +44,10 @@ export class OutageProvider implements Provider {
     return { value, reason: StandardResolutionReasons.ERROR, errorCode: ErrorCode.GENERAL };
   }
 }
+
+/** The demo flags, but every context change fails, like a switch to a user the browser hasn't seen while Signalbox is down. */
+export function demoFlagsFailingOnContextChange(): Provider {
+  const provider = demoFlags();
+  provider.onContextChange = () => Promise.reject(new Error('Signalbox: flags unavailable'));
+  return provider;
+}

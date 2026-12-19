@@ -1,5 +1,6 @@
-import { ChangeDetectionStrategy, Component, DestroyRef, computed, inject, signal } from '@angular/core';
-import { ClientProviderEvents, OpenFeature, ProviderStatus } from '@openfeature/web-sdk';
+import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
+import { ProviderStatus } from '@openfeature/web-sdk';
+import { ProviderStatusService } from './provider-status.service';
 
 /** The provider's state in words, so a demo audience can see what the app is doing during an outage. */
 function describe(status: ProviderStatus): string {
@@ -16,15 +17,6 @@ function describe(status: ProviderStatus): string {
   }
 }
 
-const StatusEvents = [
-  ClientProviderEvents.Ready,
-  ClientProviderEvents.Stale,
-  ClientProviderEvents.Error,
-  ClientProviderEvents.Reconciling,
-  ClientProviderEvents.ContextChanged,
-  ClientProviderEvents.ConfigurationChanged,
-] as const;
-
 /** A status line for the provider: live, serving cached values, or unavailable. */
 @Component({
   selector: 'app-provider-status',
@@ -32,19 +24,6 @@ const StatusEvents = [
   template: `<p role="status" [class]="'provider-status provider-status-' + status().toLowerCase()">{{ text() }}</p>`,
 })
 export class ProviderStatusLine {
-  private readonly client = OpenFeature.getClient();
-  protected readonly status = signal(this.client.providerStatus);
+  protected readonly status = inject(ProviderStatusService).status;
   protected readonly text = computed(() => describe(this.status()));
-
-  constructor() {
-    const update = (): void => { this.status.set(this.client.providerStatus); };
-    for (const event of StatusEvents) {
-      this.client.addHandler(event, update);
-    }
-    inject(DestroyRef).onDestroy(() => {
-      for (const event of StatusEvents) {
-        this.client.removeHandler(event, update);
-      }
-    });
-  }
 }

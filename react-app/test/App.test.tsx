@@ -7,15 +7,15 @@ import { describe, expect, it } from 'vitest';
 import { App } from '../src/App';
 import { toContext } from '../src/toContext';
 import { DemoUsers } from '../src/users';
-import { demoFlags, OutageProvider } from './testProviders';
+import { demoFlags, demoFlagsFailingOnContextChange, OutageProvider } from './testProviders';
 
-async function renderWith(provider: Provider): Promise<ReturnType<typeof userEvent.setup>> {
-  const alice = DemoUsers[0];
-  if (alice === undefined) {
-    throw new Error('No demo users');
+async function renderWith(provider: Provider, userKey = 'user-alice'): Promise<ReturnType<typeof userEvent.setup>> {
+  const first = DemoUsers.find((user) => user.key === userKey);
+  if (first === undefined) {
+    throw new Error('No such demo user');
   }
 
-  await OpenFeature.setProviderAndWait(provider, toContext(alice)).catch(() => undefined);
+  await OpenFeature.setProviderAndWait(provider, toContext(first)).catch(() => undefined);
   render(<OpenFeatureProvider><App /></OpenFeatureProvider>);
   return userEvent.setup();
 }
@@ -57,6 +57,19 @@ describe('App', () => {
     // Assert
     expect(await screen.findByRole('heading', { name: 'Beta dashboard' })).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'Classic checkout' })).toBeInTheDocument();
+  });
+
+  it('App_pickUserWhileUnavailable_shouldNotKeepPreviousUsersValues', async () => {
+    // Arrange
+    const user = await renderWith(demoFlagsFailingOnContextChange(), 'user-bob');
+    expect(screen.getByRole('heading', { name: 'New checkout' })).toBeInTheDocument();
+
+    // Act
+    await user.selectOptions(screen.getByRole('combobox', { name: 'User' }), 'user-hana');
+
+    // Assert
+    expect(await screen.findByText('Flags unavailable: showing the defaults in code.')).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { name: 'Classic checkout' })).toBeInTheDocument();
   });
 
   it('App_withFlagMissing_shouldShowCodeDefault', async () => {

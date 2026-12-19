@@ -3,18 +3,18 @@ import { OpenFeature } from '@openfeature/web-sdk';
 import type { Provider } from '@openfeature/web-sdk';
 import { describe, expect, it, vi } from 'vitest';
 import { Page } from '../testing/page';
-import { demoFlags, OutageProvider } from '../testing/test-providers';
+import { demoFlags, demoFlagsFailingOnContextChange, OutageProvider } from '../testing/test-providers';
 import { App } from './app';
 import { toContext } from './to-context';
 import { DemoUsers } from './users';
 
-async function renderWith(provider: Provider): Promise<Page> {
-  const alice = DemoUsers[0];
-  if (alice === undefined) {
-    throw new Error('No demo users');
+async function renderWith(provider: Provider, userKey = 'user-alice'): Promise<Page> {
+  const first = DemoUsers.find((user) => user.key === userKey);
+  if (first === undefined) {
+    throw new Error('No such demo user');
   }
 
-  await OpenFeature.setProviderAndWait(provider, toContext(alice)).catch(() => undefined);
+  await OpenFeature.setProviderAndWait(provider, toContext(first)).catch(() => undefined);
   const fixture = TestBed.createComponent(App);
   await fixture.whenStable();
   return new Page(fixture);
@@ -56,6 +56,19 @@ describe('App', () => {
     // Assert
     await vi.waitFor(() => { expect(page.heading('Beta dashboard')).not.toBeNull(); });
     expect(page.heading('Classic checkout')).not.toBeNull();
+  });
+
+  it('App_pickUserWhileUnavailable_shouldNotKeepPreviousUsersValues', async () => {
+    // Arrange
+    const page = await renderWith(demoFlagsFailingOnContextChange(), 'user-bob');
+    expect(page.heading('New checkout')).not.toBeNull();
+
+    // Act
+    page.choose('User', 'user-hana');
+
+    // Assert
+    await vi.waitFor(() => { expect(page.status()).toBe('Flags unavailable: showing the defaults in code.'); });
+    await vi.waitFor(() => { expect(page.heading('Classic checkout')).not.toBeNull(); });
   });
 
   it('App_withFlagMissing_shouldShowCodeDefault', async () => {

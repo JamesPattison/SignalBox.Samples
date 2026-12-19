@@ -15,3 +15,8 @@ All notable changes to the Signalbox sample apps are recorded here. The format f
 - Angular sample app on :4200: the same user picker, flag cards, raw values and provider status line as the React app, through OpenFeature's Angular SDK. Each app and the e2e test are now separate npm projects with their own lockfiles (`npm run setup` installs all three). (#0003)
 - React sample app on :5174: a user picker (Alice, Bob, Chen, Hana), the three Demo flags as a banner, a checkout card and a beta card, the raw values, and a status line for the provider; polls every 5 s. (#0002)
 - The repository: licence, AGENTS.md, SDLC docs, local issue tracking, root scripts for both apps and the e2e test, and the provider vendored from its v0.1.0 tag. (#0001)
+
+### Fixed
+
+- Angular app: picking a user while Signalbox is unreachable no longer leaves the previous user's values on screen; the flag panel re-reads its flags on every provider status change. (#0005)
+
