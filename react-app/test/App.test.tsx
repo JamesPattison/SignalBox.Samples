@@ -30,7 +30,7 @@ describe('App', () => {
     expect(screen.getByRole('heading', { name: 'Classic checkout' })).toBeInTheDocument();
     expect(screen.getByText('Welcome, UK visitors')).toBeInTheDocument();
     expect(screen.queryByRole('heading', { name: 'Beta dashboard' })).toBeNull();
-    expect(screen.getByRole('status')).toHaveTextContent('Live: flags update every 5 seconds.');
+    expect(screen.getByRole('status')).toHaveTextContent("Live: changes show as soon as they're saved.");
   });
 
   it('App_pickBob_shouldShowNewCheckout', async () => {

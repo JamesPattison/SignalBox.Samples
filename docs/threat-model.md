@@ -29,6 +29,5 @@ Reviewed at the end of every stage, and in any change that adds a request, a sto
 
 ## Gaps (accepted for local use)
 
-- **Polling, not streaming.** Changes take up to 5 seconds to show. Streaming is planned as Stage 6.
 - **Dev-only advisories in the Angular build tools** (`@angular/build` and `@angular/cli` 21 pull in `css-what`, `glob`, `minimatch`, `semver` and `tar` versions with moderate and one high advisory). They run only on the developer's machine and are not shipped; `npm audit --omit=dev` is clean. They go away with Angular 22, which needs Node 22.22.3 or later.
 - **Flag values are cached in `localStorage`** under each app's namespace (`signalbox-react`, `signalbox-angular`), as the provider does by design. Any script on the same origin can read them; a real app that shows sensitive values should pass `storage: null`.

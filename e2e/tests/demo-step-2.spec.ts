@@ -18,7 +18,7 @@ function countNavigations(page: Page): () => number {
   return () => count;
 }
 
-test('demoStep2_turnOffNewCheckout_shouldUpdateBothAppsWithin10s', async ({ context }) => {
+test('demoStep2_turnOffNewCheckout_shouldUpdateBothAppsWithin3s', async ({ context }) => {
   // Arrange
   const apps = await Promise.all(SampleApps.map(async (url) => {
     const page = await context.newPage();
@@ -33,7 +33,7 @@ test('demoStep2_turnOffNewCheckout_shouldUpdateBothAppsWithin10s', async ({ cont
     await admin.getByRole('switch', { name: 'new-checkout is on' }).click();
 
     // Assert
-    await Promise.all(apps.map(({ page }) => expect(page.getByRole('heading', { name: 'Classic checkout' })).toBeVisible({ timeout: 10_000 })));
+    await Promise.all(apps.map(({ page }) => expect(page.getByRole('heading', { name: 'Classic checkout' })).toBeVisible({ timeout: 3_000 })));
     expect(apps.map(({ navigations }) => navigations())).toEqual([0, 0]);
   } finally {
     const off = admin.getByRole('switch', { name: 'new-checkout is off' });

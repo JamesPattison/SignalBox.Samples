@@ -1,6 +1,6 @@
 {
   "name": "signalbox-sample-react-app",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "license": "UNLICENSED",
   "type": "module",
@@ -16,7 +16,7 @@
   "dependencies": {
     "@openfeature/react-sdk": "1.4.1",
     "@openfeature/web-sdk": "1.10.0",
-    "@pattisoft/signalbox-web-provider": "file:../vendor/pattisoft-signalbox-web-provider-0.1.0.tgz",
+    "@pattisoft/signalbox-web-provider": "file:../vendor/pattisoft-signalbox-web-provider-0.2.0.tgz",
     "react": "19.3.1",
     "react-dom": "19.3.1"
   },

@@ -30,7 +30,7 @@ describe('App', () => {
     expect(page.heading('Classic checkout')).not.toBeNull();
     expect(page.hasText('Welcome, UK visitors')).toBe(true);
     expect(page.heading('Beta dashboard')).toBeNull();
-    expect(page.status()).toBe('Live: flags update every 5 seconds.');
+    expect(page.status()).toBe("Live: changes show as soon as they're saved.");
   });
 
   it('App_pickBob_shouldShowNewCheckout', async () => {

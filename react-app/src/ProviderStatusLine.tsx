@@ -6,7 +6,7 @@ import type { ReactNode } from 'react';
 function describe(status: ProviderStatus): string {
   switch (status) {
     case ProviderStatus.READY:
-      return 'Live: flags update every 5 seconds.';
+      return "Live: changes show as soon as they're saved.";
     case ProviderStatus.STALE:
       return 'Signalbox is unreachable: showing the last values this browser saw.';
     case ProviderStatus.ERROR:

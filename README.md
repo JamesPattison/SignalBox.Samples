@@ -5,7 +5,7 @@ Two small apps that read feature flags from **Signalbox**, Pattisoft's self-host
 - `react-app/`: React + Vite on `http://localhost:5174`
 - `angular-app/`: Angular on `http://localhost:4200`
 
-Each shows a user picker with four invented users and that user's values for the Demo project's three flags, plus a status line saying whether flags are live, cached or unavailable. A change in the admin UI shows within about 5 seconds, with no reload. The end-to-end demo instructions are in the `signalbox-api` repository (`../Api/README.md` › Run the demo).
+Each shows a user picker with four invented users and that user's values for the Demo project's three flags, plus a status line saying whether flags are live, cached or unavailable. A change in the admin UI shows as soon as it's saved, with no reload; polling every 30 seconds is the fallback. The end-to-end demo instructions are in the `signalbox-api` repository (`../Api/README.md` › Run the demo).
 
 ## Prerequisites
 
@@ -42,7 +42,7 @@ cd ../Samples/react-app && npm link @pattisoft/signalbox-web-provider   # or ang
 
 ## Where Signalbox appears
 
-Only in `createProvider` (`react-app/src/createProvider.ts`, `angular-app/src/app/create-provider.ts`): the API URL, the Development client key `dev-client-key` and a 5-second poll (real apps poll every 30–60 seconds). Everything else uses OpenFeature's SDK for the framework, so moving an app from LaunchDarkly or to another provider changes that one file.
+Only in `createProvider` (`react-app/src/createProvider.ts`, `angular-app/src/app/create-provider.ts`): the API URL, the Development client key `dev-client-key` `streaming: true` and a 30-second fallback poll. Everything else uses OpenFeature's SDK for the framework, so moving an app from LaunchDarkly or to another provider changes that one file.
 
 To point an app at another API, set `VITE_SIGNALBOX_API_URL` in `react-app/.env` (see `.env.example`) or `apiUrl` in `angular-app/src/environments/environment.ts`. The API must list the app's origin for the client key.
 

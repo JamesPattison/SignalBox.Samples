@@ -1,6 +1,6 @@
 {
   "name": "signalbox-samples",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "license": "UNLICENSED",
   "description": "React and Angular demo apps for Signalbox, reading flags through OpenFeature and @pattisoft/signalbox-web-provider. Each app is a standalone project with its own lockfile.",

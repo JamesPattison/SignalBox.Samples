@@ -6,6 +6,12 @@ All notable changes to the Signalbox sample apps are recorded here. The format f
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-19
+
+### Changed
+
+- Both apps use the provider's new streaming option (provider v0.2.0): admin changes show as soon as they're saved, with polling every 30 s as the fallback. The status line says "Live: changes show as soon as they're saved." The e2e test now expects both apps to update within 3 s. (#0006)
+
 ## [0.1.0] - 2026-12-19
 
 ### Added
