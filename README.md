@@ -1,12 +1,12 @@
 # Signalbox sample apps
 
-Small apps that read feature flags from **Signalbox**, Pattisoft's self-hosted feature flag service, through [OpenFeature](https://openfeature.dev):
+Small apps that read feature flags from **Signalbox**, Pattisoft's hosted feature flag service, through [OpenFeature](https://openfeature.dev):
 
 - `react-app/`: React + Vite on `http://localhost:5174`, with `@pattisoft/signalbox-web-provider`
 - `angular-app/`: Angular on `http://localhost:4200`, with `@pattisoft/signalbox-web-provider`
 - `dotnet-api/`: an ASP.NET minimal API on `http://localhost:5090`, with the server SDK `Pattisoft.Signalbox.Server`
 
-Each shows a user picker with four invented users and that user's values for the Demo project's three flags, plus a status line saying whether flags are live, cached or unavailable. A change in the admin UI shows as soon as it's saved, with no reload; polling every 30 seconds is the fallback. The end-to-end demo instructions are in the `signalbox-api` repository (`../Api/README.md` › Run the demo).
+Each shows a user picker with four invented users and that user's values for the Demo product's three flags, plus a status line saying whether flags are live, cached or unavailable. A change in the admin UI shows as soon as it's saved, with no reload; polling every 30 seconds is the fallback. The end-to-end demo instructions are in the `signalbox-api` repository (`../Api/README.md` › Run the demo).
 
 ## Prerequisites
 
@@ -27,7 +27,7 @@ npm run dotnet:dev # the .NET sample on :5090
 
 ```bash
 npm run check      # each app's typecheck, lint, tests and npm audit of what it ships
-npm run e2e        # demo step 2 in Chrome; needs the API running, starts the admin and both apps if needed
+npm run e2e        # demo step 2 in Chrome as Ava (dev sign-in); needs the API running in Development, starts the admin and both apps if needed
 ```
 
 ## The provider

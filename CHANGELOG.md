@@ -6,6 +6,12 @@ All notable changes to the Signalbox sample apps are recorded here. The format f
 
 ## [Unreleased]
 
+## [0.5.2] - 2026-12-20
+
+### Changed
+
+- #0013 The end-to-end test signs in as Ava through the development sign-in and uses the admin's company routes (`/c/demo/p/demo/e/dev/flags`) (#0013).
+
 ## [0.5.1] - 2026-12-19
 
 ### Fixed

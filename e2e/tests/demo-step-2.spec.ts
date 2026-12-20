@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test';
 import type { Page } from '@playwright/test';
 
 const SampleApps = ['http://localhost:5174', 'http://localhost:4200'];
-const AdminFlags = 'http://localhost:5173/demo/dev/flags';
+const AdminFlags = 'http://localhost:5173/c/demo/p/demo/e/dev/flags';
 
 /** Opens a sample app with Bob picked: he is in the 25% rollout, so he sees the new checkout. */
 async function openAsBob(page: Page, url: string): Promise<void> {
@@ -18,6 +18,13 @@ function countNavigations(page: Page): () => number {
   return () => count;
 }
 
+/** Opens the admin's Demo flags; the admin sends a signed-out visitor to the development picker, where Ava signs in and comes back. */
+async function signInToAdmin(page: Page): Promise<void> {
+  await page.goto(AdminFlags);
+  await page.getByRole('button', { name: /Ava Owner/ }).click();
+  await expect(page).toHaveURL(AdminFlags);
+}
+
 test('demoStep2_turnOffNewCheckout_shouldUpdateBothAppsWithin3s', async ({ context }) => {
   // Arrange
   const apps = await Promise.all(SampleApps.map(async (url) => {
@@ -26,7 +33,7 @@ test('demoStep2_turnOffNewCheckout_shouldUpdateBothAppsWithin3s', async ({ conte
     return { page, navigations: countNavigations(page) };
   }));
   const admin = await context.newPage();
-  await admin.goto(AdminFlags);
+  await signInToAdmin(admin);
 
   try {
     // Act
